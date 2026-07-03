@@ -76,7 +76,7 @@ export function buildThankYouEmail(
                 Blackletter Print Co.
               </p>
               <p style="margin:0;font-size:12px;color:#8f8a84;font-family:Arial,Helvetica,sans-serif;">
-                Wide format specialists · Mon–Fri, 8am–6pm
+                Wide format specialists · Mon–Fri, 9am–6pm
               </p>
             </td>
           </tr>

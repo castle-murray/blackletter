@@ -51,7 +51,7 @@ export default function Contact() {
                 <p className="text-[10px] uppercase tracking-[0.25em] text-muted">
                   Hours
                 </p>
-                <p className="text-foreground">Mon–Fri, 8am–6pm</p>
+                <p className="text-foreground">Mon–Fri, 9am–6pm</p>
               </div>
             </div>
           </div>
