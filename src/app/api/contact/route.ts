@@ -1,3 +1,5 @@
+import { buildThankYouEmail } from "@/lib/emails/thank-you";
+import { escapeHtml } from "@/lib/emails/escape-html";
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 
@@ -65,26 +67,41 @@ export async function POST(request: Request) {
     );
   }
 
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeDetailsHtml = escapeHtml(details).replace(/\n/g, "<br>");
+  const thankYou = buildThankYouEmail(name, details, from);
+
   try {
-    await transport.sendMail({
-      from: `Blackletter Print <${from}>`,
-      to,
-      replyTo: email,
-      subject: `Quote request from ${name}`,
-      text: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        "",
-        "Project details:",
-        details,
-      ].join("\n"),
-      html: `
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-        <p><strong>Project details:</strong></p>
-        <p>${details.replace(/\n/g, "<br>")}</p>
-      `,
-    });
+    await Promise.all([
+      transport.sendMail({
+        from: `Blackletter Print <${from}>`,
+        to,
+        replyTo: email,
+        subject: `Quote request from ${name}`,
+        text: [
+          `Name: ${name}`,
+          `Email: ${email}`,
+          "",
+          "Project details:",
+          details,
+        ].join("\n"),
+        html: `
+          <p><strong>Name:</strong> ${safeName}</p>
+          <p><strong>Email:</strong> <a href="mailto:${email}">${safeEmail}</a></p>
+          <p><strong>Project details:</strong></p>
+          <p>${safeDetailsHtml}</p>
+        `,
+      }),
+      transport.sendMail({
+        from: `Blackletter Print Co. <${from}>`,
+        to: email,
+        replyTo: from,
+        subject: thankYou.subject,
+        text: thankYou.text,
+        html: thankYou.html,
+      }),
+    ]);
 
     return NextResponse.json({ ok: true });
   } catch (error) {

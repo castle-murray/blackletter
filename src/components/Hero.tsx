@@ -27,12 +27,15 @@ export default function Hero() {
         </p>
 
         <h1
-          className="animate-fade-up font-[family-name:var(--font-blackletter)] text-[clamp(3.5rem,12vw,9rem)] leading-[0.95] text-foreground"
+          className="animate-fade-up font-[family-name:var(--font-logo)] uppercase leading-none text-foreground"
           style={{ animationDelay: "0.1s", opacity: 0 }}
         >
-          Blackletter
-          <br />
-          <span className="text-accent">Print</span>
+          <span className="block text-[clamp(2.75rem,9vw,6.5rem)] font-bold tracking-[0.06em]">
+            Blackletter
+          </span>
+          <span className="mt-3 block text-[clamp(1.25rem,4vw,2.5rem)] font-semibold tracking-[0.14em] text-accent">
+            Print
+          </span>
         </h1>
 
         <div
