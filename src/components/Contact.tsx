@@ -1,3 +1,7 @@
+import ContactForm from "@/components/ContactForm";
+
+const CONTACT_EMAIL = "sean@thehappyprinters.com";
+
 export default function Contact() {
   return (
     <section id="contact" className="relative border-t border-border px-6 py-32">
@@ -26,10 +30,10 @@ export default function Contact() {
                   Email
                 </p>
                 <a
-                  href="mailto:hello@blackletterprint.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="text-foreground transition-colors hover:text-accent"
                 >
-                  hello@blackletterprint.com
+                  {CONTACT_EMAIL}
                 </a>
               </div>
               <div>
@@ -52,51 +56,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <form className="space-y-6">
-            <div className="grid gap-6 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-2 block text-[10px] uppercase tracking-[0.25em] text-muted">
-                  Name
-                </span>
-                <input
-                  type="text"
-                  name="name"
-                  className="w-full border-b border-border bg-transparent py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-accent"
-                  placeholder="Your name"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-2 block text-[10px] uppercase tracking-[0.25em] text-muted">
-                  Email
-                </span>
-                <input
-                  type="email"
-                  name="email"
-                  className="w-full border-b border-border bg-transparent py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-accent"
-                  placeholder="you@company.com"
-                />
-              </label>
-            </div>
-
-            <label className="block">
-              <span className="mb-2 block text-[10px] uppercase tracking-[0.25em] text-muted">
-                Project Details
-              </span>
-              <textarea
-                name="details"
-                rows={4}
-                className="w-full resize-none border-b border-border bg-transparent py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-accent"
-                placeholder="Dimensions, quantity, timeline, substrate preferences..."
-              />
-            </label>
-
-            <button
-              type="submit"
-              className="w-full bg-accent py-4 text-xs font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-accent-dim sm:w-auto sm:px-12"
-            >
-              Request Quote
-            </button>
-          </form>
+          <ContactForm />
         </div>
       </div>
     </section>
